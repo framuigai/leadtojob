@@ -71,6 +71,13 @@ def create_app(config_name=None):
     app.register_blueprint(survey_bp, url_prefix='/survey')
 
     _register_template_globals(app)
+    # Browsers request /favicon.ico directly regardless of <link> tags.
+    @app.route('/favicon.ico')
+    def favicon():
+        from flask import send_from_directory
+        return send_from_directory(app.static_folder, 'img/favicon.ico',
+                                   mimetype='image/vnd.microsoft.icon')
+
     _register_error_handlers(app)
 
     return app
